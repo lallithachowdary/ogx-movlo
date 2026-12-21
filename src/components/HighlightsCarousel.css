@@ -1,0 +1,302 @@
+
+/* =========================================
+   OGX HIGHLIGHTS / IMAGE SLIDER
+========================================= */
+
+.ogx-highlights {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 90px 5% 110px;
+  overflow: hidden;
+  background: #050505;
+  color: #fff;
+}
+
+/* Heading */
+
+.ogx-highlights-heading {
+  max-width: 700px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.ogx-highlights-heading > span {
+  color: #b5ed43;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ogx-highlights-heading h2 {
+  margin: 17px 0 13px;
+  font-size: clamp(34px, 4.5vw, 55px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+}
+
+.ogx-highlights-heading p {
+  max-width: 520px;
+  margin: auto;
+  color: #aaa8b2;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Main image card */
+
+.ogx-highlight-card {
+  position: relative;
+  width: 100%;
+  max-width: 1250px;
+  min-height: 430px;
+  margin: auto;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  background-color: #15151b;
+  background-position: center;
+  background-size: cover;
+  animation: ogx-highlight-appear .7s ease both;
+}
+
+@keyframes ogx-highlight-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ogx-highlight-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(5, 7, 14, .88) 0%,
+      rgba(5, 7, 14, .65) 55%,
+      rgba(5, 7, 14, .25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(5, 7, 14, .75),
+      transparent 65%
+    );
+}
+
+/* Card content */
+
+.ogx-highlight-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 430px;
+  padding: 35px 40px;
+}
+
+.ogx-highlight-top,
+.ogx-highlight-brand,
+.ogx-highlight-category,
+.ogx-highlight-bottom,
+.ogx-highlight-controls {
+  display: flex;
+  align-items: center;
+}
+
+.ogx-highlight-top,
+.ogx-highlight-bottom {
+  justify-content: space-between;
+}
+
+.ogx-highlight-brand {
+  gap: 22px;
+}
+
+.ogx-highlight-logo {
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.ogx-highlight-logo span {
+  color: #b5ed43;
+}
+
+.ogx-highlight-category {
+  gap: 8px;
+  color: #d9d8df;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.ogx-highlight-category svg {
+  color: #b5ed43;
+}
+
+.ogx-highlight-count {
+  color: rgba(255,255,255,.65);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+/* Main statement */
+
+.ogx-highlight-message {
+  max-width: 760px;
+  margin: 45px 0;
+}
+
+.ogx-highlight-message p {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(21px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -1px;
+}
+
+/* Bottom statistic */
+
+.ogx-highlight-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ogx-highlight-stat strong {
+  color: #fff;
+  font-size: clamp(38px, 5vw, 58px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.ogx-highlight-stat span {
+  color: rgba(255,255,255,.75);
+  font-size: 11px;
+}
+
+/* Navigation buttons */
+
+.ogx-highlight-controls {
+  gap: 9px;
+}
+
+.ogx-highlight-controls button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 50%;
+  background: rgba(10,10,15,.55);
+  color: #fff;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+
+.ogx-highlight-controls button:hover {
+  background: #b5ed43;
+  border-color: #b5ed43;
+  color: #111;
+  transform: translateY(-2px);
+}
+
+/* Progress indicators */
+
+.ogx-highlight-progress {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 23px;
+}
+
+.ogx-highlight-progress button {
+  width: 24px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: #393840;
+  cursor: pointer;
+  transition: width .3s ease, background .3s ease;
+}
+
+.ogx-highlight-progress button.active {
+  width: 45px;
+  background: #b5ed43;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .ogx-highlights {
+    padding: 70px 17px 80px;
+  }
+
+  .ogx-highlights-heading {
+    margin-bottom: 32px;
+  }
+
+  .ogx-highlights-heading h2 {
+    font-size: 35px;
+    letter-spacing: -1.5px;
+  }
+
+  .ogx-highlight-card {
+    min-height: 350px;
+    border-radius: 17px;
+  }
+
+  .ogx-highlight-content {
+    min-height: 350px;
+    padding: 23px 20px;
+  }
+
+  .ogx-highlight-brand {
+    gap: 12px;
+  }
+
+  .ogx-highlight-logo {
+    font-size: 20px;
+  }
+
+  .ogx-highlight-category {
+    font-size: 8px;
+  }
+
+  .ogx-highlight-message {
+    margin: 35px 0;
+  }
+
+  .ogx-highlight-message p {
+    font-size: 23px;
+  }
+
+  .ogx-highlight-stat strong {
+    font-size: 40px;
+  }
+
+  .ogx-highlight-controls button {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ogx-highlight-card {
+    animation: none;
+  }
+
+  .ogx-highlight-controls button,
+  .ogx-highlight-progress button {
+    transition: none;
+  }
+}

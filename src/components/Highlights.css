@@ -1,0 +1,285 @@
+/* =========================================
+   OGX HIGHLIGHTS
+========================================= */
+
+.ogx-highlights {
+  width: 100%;
+  padding: 100px 4.5% 110px;
+  background: #050505;
+  color: #fff;
+}
+
+.ogx-highlights-heading {
+  text-align: center;
+  margin: 0 auto 55px;
+}
+
+.ogx-highlights-heading > span {
+  color: #b5ed43;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ogx-highlights-heading h2 {
+  margin: 16px 0 12px;
+  font-size: clamp(38px, 4.5vw, 58px);
+  letter-spacing: -2.5px;
+}
+
+.ogx-highlights-heading p {
+  color: #a19eaa;
+  font-size: 15px;
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.ogx-highlights-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.5fr;
+  grid-template-rows: 340px 340px;
+  gap: 12px;
+  width: 100%;
+  max-width: 1500px;
+  margin: auto;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.ogx-highlight-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 23px;
+  background: #090e20;
+  transition: transform .35s ease, border-color .35s ease;
+}
+
+.ogx-highlight-card::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: var(--card-image);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .85;
+  transition: transform .5s ease;
+}
+
+.ogx-highlight-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8,9,22,.98) 0%,
+    rgba(8,9,22,.88) 40%,
+    rgba(8,9,22,.15) 100%
+  );
+}
+
+.ogx-highlight-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(181,237,67,.4);
+}
+
+.ogx-highlight-card:hover::before {
+  transform: scale(1.05);
+}
+
+/* Card arrangement */
+
+.ogx-card-organization {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.ogx-card-email {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ogx-card-workspace {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.ogx-card-storage {
+  grid-column: 1 / 3;
+  grid-row: 2;
+}
+
+.ogx-card-team {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.ogx-card-capacity {
+  display: none;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.ogx-card-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  padding: 10px 13px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 30px;
+  background: rgba(10,10,20,.55);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.ogx-card-label svg {
+  color: #b5ed43;
+}
+
+.ogx-card-content {
+  max-width: 360px;
+  position: relative;
+  z-index: 1;
+}
+
+.ogx-card-content h3 {
+  margin: 0 0 13px;
+  font-size: clamp(23px, 2.4vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -1.3px;
+}
+
+.ogx-card-content h3 span {
+  color: #b5ed43;
+}
+
+.ogx-card-number {
+  font-size: clamp(35px, 4vw, 55px);
+}
+
+.ogx-card-content p {
+  max-width: 320px;
+  color: #c1bfcb;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Arrow */
+
+.ogx-card-arrow {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: 50%;
+  color: #fff;
+  transition: .3s ease;
+}
+
+.ogx-card-arrow:hover {
+  color: #111;
+  background: #b5ed43;
+  border-color: #b5ed43;
+  transform: translate(3px,-3px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+  .ogx-highlights-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 290px);
+  }
+
+  .ogx-card-organization {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ogx-card-email {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ogx-card-workspace {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .ogx-card-storage {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .ogx-card-team {
+    grid-column: 2;
+    grid-row: 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .ogx-highlights {
+    padding: 75px 15px;
+  }
+
+  .ogx-highlights-heading {
+    margin-bottom: 35px;
+  }
+
+  .ogx-highlights-heading h2 {
+    font-size: 38px;
+  }
+
+  .ogx-highlights-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(5, 270px);
+    gap: 11px;
+  }
+
+  .ogx-card-organization,
+  .ogx-card-email,
+  .ogx-card-workspace,
+  .ogx-card-storage,
+  .ogx-card-team {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .ogx-highlight-card {
+    padding: 20px;
+    border-radius: 19px;
+  }
+
+  .ogx-card-content h3 {
+    font-size: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ogx-highlight-card,
+  .ogx-highlight-card::before,
+  .ogx-card-arrow {
+    transition: none;
+  }
+}

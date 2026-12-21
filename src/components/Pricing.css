@@ -1,0 +1,380 @@
+
+/* ========================================
+   OGX THREE CARD PRICING SECTION
+   MOVLO / REFERENCE INSPIRED
+======================================== */
+
+.ogx-pricing {
+  position: relative;
+  width: 100%;
+  padding: 110px 5% 120px;
+  overflow: hidden;
+  background: #050505;
+  color: #ffffff;
+}
+
+.ogx-pricing-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* ========================================
+   HEADING
+======================================== */
+
+.ogx-pricing-heading {
+  max-width: 750px;
+  margin: 0 auto 65px;
+  text-align: center;
+}
+
+.ogx-pricing-label {
+  display: inline-block;
+  color: #c5a1f2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.ogx-pricing-heading h2 {
+  margin: 20px 0;
+  font-size: clamp(43px, 6vw, 76px);
+  line-height: 1.02;
+  letter-spacing: -4px;
+  font-weight: 700;
+}
+
+.ogx-pricing-heading h2 span {
+  color: #a9a9b4;
+}
+
+.ogx-pricing-heading p {
+  max-width: 550px;
+  margin: 0 auto;
+  color: #9999a5;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ========================================
+   THREE CARD GRID
+======================================== */
+
+.ogx-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 15px;
+}
+
+/* ========================================
+   PRICING CARD
+======================================== */
+
+.ogx-pricing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 625px;
+  padding: 32px;
+  border: 1px solid #151a35;
+  border-radius: 35px;
+  background: #080d20;
+  color: #ffffff;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.ogx-pricing-card:hover {
+  transform: translateY(-6px);
+  border-color: #343957;
+}
+
+/* ========================================
+   FEATURED MIDDLE CARD
+======================================== */
+
+.ogx-pricing-featured {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#101020, #101020) padding-box,
+    linear-gradient(
+      160deg,
+      #b88aff 0%,
+      #8b6de4 45%,
+      #edb5ef 100%
+    ) border-box;
+  box-shadow: 0 10px 45px rgba(143, 99, 224, 0.12);
+}
+
+.ogx-pricing-featured:hover {
+  box-shadow: 0 15px 55px rgba(174, 112, 235, 0.2);
+}
+
+/* ========================================
+   CARD HEADER
+======================================== */
+
+.ogx-pricing-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 35px;
+}
+
+.ogx-pricing-card-header h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.ogx-pricing-popular {
+  padding: 7px 10px;
+  border-radius: 30px;
+  background: linear-gradient(120deg, #b78afa, #e6b1ef);
+  color: #171024;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   PRICE
+======================================== */
+
+.ogx-pricing-price {
+  margin-top: 27px;
+}
+
+.ogx-pricing-price strong {
+  display: block;
+  font-size: clamp(39px, 4.2vw, 59px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -3px;
+  overflow-wrap: anywhere;
+}
+
+.ogx-pricing-period {
+  display: block;
+  margin-top: 10px;
+  color: #9295a7;
+  font-size: 14px;
+}
+
+.ogx-pricing-description {
+  min-height: 48px;
+  margin: 20px 0 25px;
+  color: #a1a3b2;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   DIVIDER
+======================================== */
+
+.ogx-pricing-divider {
+  width: 100%;
+  height: 1px;
+  margin-bottom: 24px;
+  background: #242941;
+}
+
+.ogx-pricing-featured .ogx-pricing-divider {
+  background: #38304b;
+}
+
+/* ========================================
+   INCLUDED LABEL
+======================================== */
+
+.ogx-pricing-includes {
+  margin-bottom: 20px;
+  color: #8e91a4;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+/* ========================================
+   FEATURE LIST
+======================================== */
+
+.ogx-pricing-features {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  padding: 0;
+  margin: 0 0 30px;
+  list-style: none;
+}
+
+.ogx-pricing-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #b6b8c6;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ogx-pricing-features li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #a88be8;
+}
+
+.ogx-pricing-featured .ogx-pricing-features li svg {
+  color: #d3a9f2;
+}
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.ogx-pricing-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  margin-top: auto;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  background: #222433;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ogx-pricing-button:hover {
+  background: #34364a;
+  transform: translateY(-2px);
+}
+
+.ogx-pricing-featured .ogx-pricing-button {
+  background: linear-gradient(110deg, #b98cf0, #e3b1ec);
+  color: #171024;
+}
+
+.ogx-pricing-featured .ogx-pricing-button:hover {
+  background: linear-gradient(110deg, #d0aaff, #f1c7f4);
+}
+
+/* ========================================
+   NOTE
+======================================== */
+
+.ogx-pricing-note {
+  margin-top: 25px;
+  color: #777987;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+  .ogx-pricing {
+    padding: 90px 4%;
+  }
+
+  .ogx-pricing-grid {
+    gap: 12px;
+  }
+
+  .ogx-pricing-card {
+    padding: 24px 20px;
+    min-height: 630px;
+    border-radius: 27px;
+  }
+
+  .ogx-pricing-card-header h3 {
+    font-size: 18px;
+  }
+
+  .ogx-pricing-features li {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 700px) {
+  .ogx-pricing {
+    padding: 80px 6%;
+  }
+
+  .ogx-pricing-heading {
+    margin-bottom: 45px;
+  }
+
+  .ogx-pricing-heading h2 {
+    font-size: clamp(42px, 10vw, 58px);
+    letter-spacing: -2.5px;
+  }
+
+  .ogx-pricing-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .ogx-pricing-card {
+    min-height: 570px;
+    padding: 30px;
+    border-radius: 28px;
+  }
+
+  .ogx-pricing-price strong {
+    font-size: 55px;
+  }
+
+  .ogx-pricing-features li {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 400px) {
+  .ogx-pricing-card {
+    padding: 24px;
+  }
+
+  .ogx-pricing-card-header h3 {
+    font-size: 18px;
+  }
+
+  .ogx-pricing-price strong {
+    font-size: 47px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .ogx-pricing-card,
+  .ogx-pricing-button {
+    transition: none;
+  }
+}

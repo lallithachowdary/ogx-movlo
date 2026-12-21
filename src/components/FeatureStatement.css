@@ -1,0 +1,107 @@
+
+.ogx-feature-statement-section {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  padding: 35px 25px 65px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  background: #050505;
+  color: #fff;
+}
+
+.ogx-feature-statement-inner {
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ogx-statement-label {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #caff43;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.ogx-feature-statement-inner h2 {
+  margin: 0;
+  font-size: clamp(32px, 4.5vw, 55px);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -2px;
+}
+
+.ogx-statement-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: 4px 5px;
+  padding: 5px 17px;
+  border: 1px solid #303039;
+  border-radius: 50px;
+  background: #17171e;
+  color: #fff;
+  font-size: 0.55em;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.ogx-statement-pill:hover {
+  transform: translateY(-5px);
+  background: #25252d;
+}
+
+.ogx-statement-pill svg {
+  width: 19px;
+  height: 19px;
+  color: #caff43;
+}
+
+.ogx-statement-highlight {
+  background: #caff43;
+  color: #111;
+  border-color: #caff43;
+}
+
+.ogx-statement-highlight svg {
+  color: #111;
+}
+
+@media (max-width: 600px) {
+  .ogx-feature-statement-section {
+    min-height: auto;
+    padding: 30px 18px 50px;
+  }
+
+  .ogx-statement-label {
+    margin-bottom: 17px;
+  }
+
+  .ogx-feature-statement-inner h2 {
+    font-size: 32px;
+    line-height: 1.4;
+    letter-spacing: -1.3px;
+  }
+
+  .ogx-statement-pill {
+    padding: 4px 11px;
+    gap: 6px;
+  }
+
+  .ogx-statement-pill svg {
+    width: 15px;
+    height: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ogx-statement-pill {
+    transition: none;
+  }
+}

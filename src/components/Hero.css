@@ -1,0 +1,867 @@
+
+/* =========================================
+   OGX HERO
+========================================= */
+
+.ogx-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  padding: 145px 24px 70px;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+.ogx-hero-background {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 14, 25, 0.08) 0%,
+      rgba(15, 14, 25, 0.08) 35%,
+      rgba(10, 10, 15, 0.35) 70%,
+      #111 100%
+    ),
+    url("/images/movlo-mountains.png") center top / cover no-repeat;
+}
+
+/* =========================================
+   ANIMATED PAINTED SKY
+========================================= */
+
+.ogx-flow-lines {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: screen;
+}
+
+.ogx-brush-group {
+  fill: none;
+  stroke: url(#ogx-line-gradient);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ogx-brush-group path {
+  stroke-dasharray: 220 100;
+  animation: ogx-flow-brush 28s linear infinite;
+}
+
+.ogx-brush-one {
+  stroke-width: 3;
+  opacity: 0.32;
+}
+
+.ogx-brush-two {
+  stroke-width: 4;
+  opacity: 0.24;
+}
+
+.ogx-brush-three {
+  stroke-width: 2.5;
+  opacity: 0.30;
+}
+
+.ogx-brush-one path {
+  animation-duration: 28s;
+}
+
+.ogx-brush-two path {
+  animation-duration: 35s;
+  animation-direction: reverse;
+}
+
+.ogx-brush-three path {
+  animation-duration: 31s;
+}
+
+@keyframes ogx-flow-brush {
+  from {
+    stroke-dashoffset: 0;
+    transform: translateX(0);
+  }
+
+  to {
+    stroke-dashoffset: -640;
+    transform: translateX(-35px);
+  }
+}
+
+/* =========================================
+   HERO HEADLINE
+========================================= */
+
+.ogx-hero-intro {
+  position: relative;
+  z-index: 2;
+  max-width: 1050px;
+  margin: 45px auto 0;
+  text-align: center;
+}
+
+.ogx-hero-eyebrow {
+  margin-bottom: 22px;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ogx-hero-intro h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(44px, 5.25vw, 73px);
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -3px;
+}
+
+.ogx-hero-intro p {
+  display: none;
+}
+
+/* =========================================
+   EXPLORE BUTTON
+========================================= */
+
+.ogx-hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 18px;
+  padding: 7px 8px 7px 23px;
+  border-radius: 50px;
+  background: #24202c;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transform: scale(0.81);
+  transform-origin: top center;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.ogx-hero-cta:hover {
+  transform: scale(0.81) translateY(-4px);
+  background: #17151d;
+}
+
+.ogx-hero-cta-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #caff43;
+  color: #111;
+  font-size: 21px;
+}
+
+/* =========================================
+   FEATURE CARDS
+========================================= */
+
+.ogx-feature-tabs {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(547px, 100%);
+  margin: 30px auto 20px;
+}
+
+.ogx-feature-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 90px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: rgba(31, 29, 43, 0.52);
+  color: #fff;
+  text-align: left;
+  backdrop-filter: blur(15px);
+  cursor: pointer;
+  transition:
+    background 0.45s ease,
+    border-color 0.45s ease,
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+
+.ogx-feature-tab:hover {
+  background: rgba(35, 34, 45, 0.8);
+}
+
+.ogx-feature-tab.active {
+  border-color: rgba(0, 0, 0, 0.9);
+  background: #050505;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.ogx-tab-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ogx-tab-number {
+  color: #d4ff68;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ogx-tab-title {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ogx-tab-description {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.ogx-feature-tab.active .ogx-tab-description {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.ogx-tab-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ogx-tab-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #d4ff68;
+}
+
+.ogx-tab-progress span.running {
+  animation: ogx-tab-timer 6s linear forwards;
+}
+
+@keyframes ogx-tab-timer {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   WORKSPACE PREVIEW
+========================================= */
+
+.ogx-preview-frame {
+  position: relative;
+  z-index: 1;
+  width: min(862px, 100%);
+  min-height: 438px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: #050505;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.ogx-preview-transition {
+  min-height: 438px;
+  animation: ogx-screen-change 0.65s ease both;
+}
+
+@keyframes ogx-screen-change {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ogx-preview-screen {
+  display: grid;
+  grid-template-columns: 202px minmax(0, 1fr);
+  min-height: 438px;
+  background: #050505;
+}
+
+/* =========================================
+   PREVIEW SIDEBAR
+========================================= */
+
+.ogx-project-sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 21px 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: #090909;
+}
+
+.ogx-preview-logo {
+  margin-bottom: 36px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.ogx-preview-logo:first-letter {
+  color: #d4ff68;
+}
+
+.ogx-sidebar-heading {
+  margin: 0 0 13px;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.ogx-project-active,
+.ogx-project-link {
+  margin-bottom: 7px;
+  padding: 10px 11px;
+  border-radius: 8px;
+  color: #c5c5c5;
+  font-size: 11px;
+}
+
+.ogx-project-active {
+  background: #1c1c1c;
+  color: #d4ff68;
+}
+
+.ogx-project-link {
+  color: #777;
+}
+
+.ogx-sidebar-bottom-label {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid #252525;
+  color: #666;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   COMMUNICATION PREVIEW
+========================================= */
+
+.ogx-message-area,
+.ogx-storage-area {
+  min-width: 0;
+  padding: 27px;
+}
+
+.ogx-message-top,
+.ogx-storage-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.ogx-screen-eyebrow {
+  color: #a0a0a0;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.ogx-message-top h2,
+.ogx-storage-heading h2 {
+  margin: 10px 0 0;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -1.3px;
+}
+
+.ogx-preview-pill {
+  padding: 9px 12px;
+  border: 1px solid #303030;
+  border-radius: 30px;
+  color: #c6c6c6;
+  font-size: 10px;
+}
+
+.ogx-message-list {
+  margin-top: 35px;
+}
+
+.ogx-message-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px 12px;
+  border-top: 1px solid #242424;
+}
+
+.ogx-person-avatar {
+  display: grid;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  color: #101010;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.avatar-lime {
+  background: #d4ff68;
+}
+
+.avatar-purple {
+  background: #c2a5ff;
+}
+
+.avatar-orange {
+  background: #ffb58b;
+}
+
+.ogx-message-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.ogx-message-copy strong,
+.ogx-message-copy p {
+  display: block;
+  margin: 0;
+}
+
+.ogx-message-copy strong {
+  color: #f1f1f1;
+  font-size: 12px;
+}
+
+.ogx-message-copy p {
+  margin-top: 5px;
+  color: #858585;
+  font-size: 10px;
+}
+
+.ogx-message-time {
+  color: #777;
+  font-size: 9px;
+}
+
+/* =========================================
+   ORGANIZATION PREVIEW
+========================================= */
+
+.ogx-organization-screen {
+  grid-template-columns: 225px minmax(0, 1fr);
+  padding: 0;
+}
+
+.ogx-team-area {
+  min-width: 0;
+  padding: 29px;
+}
+
+.ogx-team-heading h2 {
+  margin: 10px 0 7px;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.ogx-team-heading p {
+  color: #888;
+  font-size: 11px;
+}
+
+.ogx-team-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  color: #999;
+  font-size: 10px;
+}
+
+.ogx-team-action button {
+  padding: 8px 12px;
+  border: 1px solid #333;
+  border-radius: 7px;
+  background: #181818;
+  color: #fff;
+  cursor: pointer;
+}
+
+.ogx-team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 25px;
+}
+
+.ogx-team-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 97px;
+  padding: 13px;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  background: #111;
+}
+
+.ogx-team-avatars {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.ogx-team-avatars span {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  margin-right: -5px;
+  place-items: center;
+  border: 2px solid #111;
+  border-radius: 50%;
+  color: #111;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.ogx-team-card-icon {
+  margin-bottom: 12px;
+  color: #d4ff68;
+  font-size: 24px;
+}
+
+.ogx-team-card strong {
+  font-size: 11px;
+}
+
+.ogx-team-card small {
+  margin-top: 6px;
+  color: #888;
+  font-size: 9px;
+}
+
+/* =========================================
+   SHARED STORAGE
+========================================= */
+
+.ogx-storage-heading {
+  margin-bottom: 25px;
+}
+
+.ogx-storage-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border: 1px solid #292929;
+  border-radius: 12px;
+  background: #111;
+}
+
+.ogx-storage-summary-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ogx-storage-summary-copy span {
+  color: #999;
+  font-size: 10px;
+}
+
+.ogx-storage-summary-copy strong {
+  font-size: 32px;
+  font-weight: 500;
+}
+
+.ogx-storage-summary-copy small {
+  color: #888;
+  font-size: 10px;
+}
+
+.ogx-storage-symbol {
+  color: #d4ff68;
+  font-size: 40px;
+}
+
+.ogx-file-list {
+  margin-top: 22px;
+}
+
+.ogx-file-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 8px;
+  border-top: 1px solid #262626;
+}
+
+.ogx-file-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 17px;
+}
+
+.purple-file {
+  background: rgba(194, 165, 255, 0.15);
+  color: #c2a5ff;
+}
+
+.lime-file {
+  background: rgba(212, 255, 104, 0.13);
+  color: #d4ff68;
+}
+
+.orange-file {
+  background: rgba(255, 181, 139, 0.14);
+  color: #ffb58b;
+}
+
+.ogx-file-row div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ogx-file-row strong,
+.ogx-file-row small {
+  display: block;
+}
+
+.ogx-file-row strong {
+  font-size: 11px;
+}
+
+.ogx-file-row small {
+  margin-top: 5px;
+  color: #888;
+  font-size: 9px;
+}
+
+.ogx-file-row > span:last-child {
+  color: #aaa;
+  font-size: 9px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .ogx-hero {
+    padding: 130px 20px 55px;
+  }
+
+  .ogx-hero-intro {
+    margin-top: 35px;
+  }
+
+  .ogx-hero-intro h1 {
+    font-size: clamp(40px, 5.7vw, 55px);
+  }
+
+  .ogx-feature-tabs {
+    width: min(608px, 100%);
+    margin-top: 55px;
+  }
+
+  .ogx-preview-frame {
+    width: 100%;
+  }
+
+  .ogx-preview-screen {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+
+  .ogx-organization-screen {
+    grid-template-columns: 210px minmax(0, 1fr);
+  }
+
+  .ogx-message-area,
+  .ogx-storage-area {
+    padding: 25px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .ogx-hero {
+    min-height: auto;
+    padding: 120px 14px 45px;
+  }
+
+  .ogx-hero-intro {
+    margin-top: 40px;
+  }
+
+  .ogx-hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+    margin-bottom: 20px;
+  }
+
+  .ogx-hero-intro h1 {
+    font-size: clamp(32px, 8.1vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+  }
+
+  .ogx-hero-cta {
+    margin-top: 18px;
+  }
+
+  .ogx-feature-tabs {
+    width: 100%;
+    gap: 7px;
+    margin: 40px auto 15px;
+  }
+
+  .ogx-feature-tab {
+    min-height: 85px;
+    padding: 9px 7px;
+  }
+
+  .ogx-tab-heading {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .ogx-tab-title {
+    font-size: 10px;
+  }
+
+  .ogx-tab-description {
+    font-size: 8px;
+  }
+
+  .ogx-preview-frame {
+    min-height: 400px;
+    border-radius: 14px;
+  }
+
+  .ogx-preview-transition,
+  .ogx-preview-screen {
+    min-height: 400px;
+  }
+
+  .ogx-preview-screen {
+    display: block;
+  }
+
+  .ogx-project-sidebar {
+    display: none;
+  }
+
+  .ogx-message-area,
+  .ogx-storage-area {
+    padding: 22px 16px;
+  }
+
+  .ogx-organization-screen {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ogx-team-area {
+    padding: 22px 16px;
+  }
+
+  .ogx-team-grid {
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .ogx-team-card {
+    min-height: 100px;
+    padding: 12px;
+  }
+
+  .ogx-preview-pill,
+  .ogx-message-time {
+    display: none;
+  }
+
+  .ogx-message-item {
+    padding: 15px 5px;
+  }
+
+  .ogx-message-copy strong {
+    font-size: 11px;
+  }
+
+  .ogx-message-copy p {
+    font-size: 9px;
+  }
+
+  .ogx-storage-summary-copy strong {
+    font-size: 27px;
+  }
+
+  .ogx-file-row {
+    gap: 8px;
+  }
+
+  .ogx-file-row strong {
+    font-size: 10px;
+  }
+
+  .ogx-file-row > span:last-child {
+    display: none;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .ogx-brush-group path,
+  .ogx-tab-progress span,
+  .ogx-preview-transition {
+    animation: none !important;
+  }
+
+  .ogx-feature-tab,
+  .ogx-hero-cta {
+    transition: none !important;
+  }
+}
