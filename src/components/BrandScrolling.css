@@ -1,0 +1,182 @@
+
+.brand-scrolling {
+  position: relative;
+  width: 100%;
+  padding: 55px 0 65px;
+  background: #050505;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.brand-caption {
+  margin: 0 0 65px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.58);
+  font-family: "DM Sans", sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+
+.brand-marquee {
+  width: 100%;
+  overflow: hidden;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.brand-track {
+  display: flex;
+  width: max-content;
+  animation: ogx-brand-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.brand-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 100px;
+  padding-right: 100px;
+}
+
+.brand-logo {
+  flex: 0 0 auto;
+  color: #ffffff;
+  font-family: "Manrope", sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+/* OGX */
+
+.brand-ogx {
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+
+.brand-ogx::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #b5ed43;
+  vertical-align: middle;
+}
+
+/* ORGANIZATION */
+
+.brand-organization {
+  font-size: 19px;
+  letter-spacing: 1px;
+  font-weight: 800;
+}
+
+/* MAILBOX */
+
+.brand-mailbox {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+}
+
+.brand-mailbox::before {
+  content: "✉";
+  margin-right: 9px;
+  font-size: 25px;
+}
+
+/* TEAMSPACE */
+
+.brand-teamspace {
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* STORAGE */
+
+.brand-storage {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  font-style: italic;
+}
+
+/* CONNECT */
+
+.brand-connect {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px #ffffff;
+}
+
+@keyframes ogx-brand-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.brand-scrolling:hover .brand-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .brand-scrolling {
+    padding: 45px 0 50px;
+  }
+
+  .brand-caption {
+    font-size: 13px;
+    margin-bottom: 45px;
+  }
+
+  .brand-group {
+    gap: 60px;
+    padding-right: 60px;
+  }
+
+  .brand-logo {
+    font-size: 17px;
+  }
+
+  .brand-ogx {
+    font-size: 25px;
+  }
+
+  .brand-organization {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-track {
+    animation: none;
+  }
+}

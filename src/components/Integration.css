@@ -1,0 +1,340 @@
+
+/* =========================================
+   OGX INTEGRATION SECTION
+========================================= */
+
+.ogx-integration {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 95px 5% 110px;
+  overflow: hidden;
+  background: #050505;
+  color: #fff;
+}
+
+.ogx-integration-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.ogx-integration-heading > span {
+  color: #b5ed43;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ogx-integration-heading h2 {
+  margin: 15px 0 12px;
+  font-size: clamp(36px, 4.5vw, 55px);
+  font-weight: 700;
+  letter-spacing: -2.5px;
+}
+
+.ogx-integration-heading p {
+  max-width: 520px;
+  margin: auto;
+  color: #9997a3;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   NETWORK AREA
+========================================= */
+
+.ogx-network {
+  position: relative;
+  width: 100%;
+  max-width: 1050px;
+  height: 420px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   CONNECTION LINES
+========================================= */
+
+.ogx-network-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ogx-network-lines path {
+  fill: none;
+  stroke: #24252b;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.ogx-network-lines path:nth-child(2),
+.ogx-network-lines path:nth-child(3),
+.ogx-network-lines path:nth-child(4),
+.ogx-network-lines path:nth-child(5),
+.ogx-network-lines path:nth-child(6),
+.ogx-network-lines path:nth-child(7),
+.ogx-network-lines path:nth-child(8),
+.ogx-network-lines path:nth-child(9) {
+  stroke: url(#ogxLineGradient);
+  stroke-width: 1.5;
+  stroke-dasharray: 12 15;
+  animation: ogx-network-flow 5s linear infinite;
+}
+
+.ogx-network-lines path:nth-child(even) {
+  animation-direction: reverse;
+}
+
+@keyframes ogx-network-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -220;
+  }
+}
+
+/* =========================================
+   CENTER LOGO
+========================================= */
+
+.ogx-network-center {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.ogx-network-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  background: rgba(181, 237, 67, 0.13);
+  filter: blur(18px);
+  animation: ogx-center-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes ogx-center-glow {
+  from {
+    opacity: 0.35;
+    transform: scale(.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.ogx-network-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  border: 1px solid rgba(181, 237, 67, .55);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #344b56, #101a28 70%);
+  box-shadow:
+    0 0 20px rgba(181, 237, 67, .2),
+    inset 0 0 15px rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.ogx-network-logo i {
+  color: #b5ed43;
+  font-style: normal;
+}
+
+/* =========================================
+   OUTER ICON NODES
+========================================= */
+
+.ogx-network-node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  border: 1px solid #303139;
+  border-radius: 50%;
+  background: #0d0e13;
+  color: #aaaab5;
+  box-shadow: 0 5px 20px rgba(0,0,0,.35);
+  transition:
+    color .3s ease,
+    border-color .3s ease,
+    background .3s ease,
+    transform .3s ease;
+}
+
+.ogx-network-node:hover {
+  transform: scale(1.15);
+  border-color: #b5ed43;
+  background: #171c12;
+  color: #b5ed43;
+}
+
+/* Left side positions */
+
+.ogx-node-left {
+  left: 11%;
+}
+
+.ogx-node-left.ogx-node-1 {
+  top: 16.7%;
+}
+
+.ogx-node-left.ogx-node-2 {
+  top: 38.1%;
+}
+
+.ogx-node-left.ogx-node-3 {
+  top: 61.9%;
+}
+
+.ogx-node-left.ogx-node-4 {
+  top: 83.3%;
+}
+
+/* Right side positions */
+
+.ogx-node-right {
+  right: 11%;
+}
+
+.ogx-node-right.ogx-node-1 {
+  top: 16.7%;
+}
+
+.ogx-node-right.ogx-node-2 {
+  top: 38.1%;
+}
+
+.ogx-node-right.ogx-node-3 {
+  top: 61.9%;
+}
+
+.ogx-node-right.ogx-node-4 {
+  top: 83.3%;
+}
+
+/* Tooltips */
+
+.ogx-node-tooltip {
+  position: absolute;
+  bottom: -27px;
+  left: 50%;
+  padding: 4px 8px;
+  border: 1px solid #292a30;
+  border-radius: 5px;
+  background: #111217;
+  color: #d0d0d5;
+  font-size: 9px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 5px);
+  transition: .25s ease;
+}
+
+.ogx-network-node:hover .ogx-node-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .ogx-integration {
+    padding: 75px 15px 80px;
+  }
+
+  .ogx-integration-heading {
+    margin-bottom: 30px;
+  }
+
+  .ogx-integration-heading h2 {
+    font-size: 38px;
+  }
+
+  .ogx-integration-heading p {
+    font-size: 12px;
+  }
+
+  .ogx-network {
+    height: 330px;
+  }
+
+  .ogx-network-node {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ogx-network-node svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .ogx-node-left {
+    left: 5%;
+  }
+
+  .ogx-node-right {
+    right: 5%;
+  }
+
+  .ogx-network-center {
+    width: 60px;
+    height: 60px;
+  }
+
+  .ogx-network-logo {
+    width: 54px;
+    height: 54px;
+    font-size: 16px;
+  }
+
+  .ogx-network-lines {
+    opacity: .8;
+  }
+}
+
+@media (max-width: 400px) {
+  .ogx-network {
+    height: 290px;
+  }
+
+  .ogx-network-node {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ogx-network-lines path,
+  .ogx-network-glow {
+    animation: none;
+  }
+}
